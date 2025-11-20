@@ -1,155 +1,344 @@
 ---
 title: "Introduction au web scraping sur Reddit avec R"
+format: typst
 ---
 
-## Bases dans R
+# Avant de commencer
 
-### Notes
+Quelques mots sur la fonction pipe :
 
-*Nous partons du principe que les bases statistiques dans R sont acquises, c'est pour ça que nous allons nous concentrer sur la partie programmation de R*
+  - Elle possède deux syntaxes : `%>%` (magrittr) et `|>` (base).
+  - Elle prend le résultat à gauche et le place à droite.
+  - Vidéo pour plus de détails : partie 1 et partie 2.
 
-**Racourcis**:
-- Pour lancer une ligne `Ctrl+Enter` ou `Cmd+Enter`
-- Pour lancer la boîte de code `Ctrl+Maj+Enter` ou `Cmd+Maj+Enter`
-
-### Les types
-
-Il existe différents types de données dans R que nous pouvons tester avec la fonction `typeof()`:
-
-**Nombre décimaux**
+Pour utiliser la pipe de **magrittr**, il faut d’abord installer le package.  
+L’avantage, c’est qu’elle fait partie des bases fondamentales du **tidyverse**, donc on peut l’installer avec toutes ses dépendances.
 
 ```{r}
-2.5
-2
-typeof(2.5)
-typeof(2)
-```
-
-**Entiers**
-
-```{r}
-1L
-typeof(1L)
-```
-
-**Chaînes de caractères**
-
-```{r}
-"texte"
-typeof("R")
-```
-
-**Les booléens (juste/faux)**
-
-```{r}
-TRUE
-FALSE
-T
-F
-```
-
-Les booléens sont aussi créer lorsque nous faisons des tests logiques:
-
-```{r}
-# Plus grand que...
-3 > 2
-# Plus petit que...
-1 < 10
-# Plus grand ou égal à...
-13 >= 13
-# Plus petit ou égal à...
-12 <= 7
-# Égal à...
-20 == 4
-# Pas égal à...
-3 != 10
-# Compris dans...
-4 %in% c(1, 4, 8)
-```
-
-### Les classes
-
-Il existe également différentes classes d'objet que nous pouvons contrôler avec la fonction `class()`
-
-**Vecteur**
-
-Les vecteurs sont l'unité de base dans R, donc ce n'est pas indiqué dans R quand un objet est un vecteur.
-
-```{r}
-class(1)
-class("Reddit")
-```
-
-La fonction de concaténation permet de joindre plusieurs élément dans un vecteur.
-
-```{r}
-c(1, 5, 6)
-c("vide", "non-vide")
-class(c(1, 5, 6))
-class(c("vide", "non-vide"))
-``` 
-
-Mais les vecteurs ne peuvent contenir des éléments que d'un même type:
-
-```{r}
+#| eval: false
 #| echo: false
-# Ne fonctionne pas
-c("R", 1, TRUE)
+
+install.packages("tidyverse") # ~Une fois
 ```
 
-Pour les vecteurs numériques, il existe un raccourcis pour les créer si les nombres se suivent:
+`install.packages("tidyverse")`: télécharge et installe 34 packages
 
 ```{r}
-# De 1 à 10
-1:10
-
-# De 20 à 15
-20:15
+library(tidyverse) # ~A chaque nouvelle sessions
 ```
 
-Les vecteurs de booléens sont pratiques pour filtrer les données:
+`library(tidyverse)`: charge 9 packages
+  - dplyr
+  - ggplot2
+  - tidyr
+  - readr
+  - purrr
+  - tibble
+  - stringr
+  - forcats
+  - lubridate
 
 ```{r}
-# Plus grand que 5?
-1:10 > 5
+# Base
+tolower("A")
+
+# Pipe (base)
+"A" %>% tolower()
+
+# Pipe (maggritr)
+"A" |> tolower()
 ```
 
-## Les bases de httr2
+# Les bases de **httr2**
 
-## Pratique
-
-Le site web de référence est le suivant: https://pullpush.io/
-
-Nous pouvons commencer avec une première requête simple
+Nous allons utiliser le package [httr2](https://httr2.r-lib.org/) pour faire nos requêtes. Premièrement, nous l’installons et le chargeons :
 
 ```{r}
-
+#| eval: false
+#| echo: false
+install.packages("httr2")
 ```
 
-Maintenant essayons de changer le nombre de requête qu'on réalise en un appel.
+Charger le package:
+
+```{r}
+library(httr2)
+```
+
+## « Submissions » vs « Comments »
+
+- **Submission** : c’est le premier post qui lance une conversation. C’est celui auquel tout le monde répond avec des **commentaires**.
+- **Comment** : ce sont les réponses à une **submission**, mais les commentaires peuvent également répondre à d’autres commentaires.
+
+## Première collecte
+
+### Collecte simple
+
+Le site web de référence est le suivant : <https://pullpush.io/>
+
+Nous pouvons commencer avec une première requête simple : les 100 posts les plus récents.
+**Copier‑coller le lien suivant dans votre navigateur :**
+
+```text
+https://api.pullpush.io/reddit/search/submission/
+```
+
+Essayons maintenant de réduire le nombre de résultats obtenus en un seul appel en ajoutant `?size=3` pour ne récupérer que trois posts :
+
+```txt
+https://api.pullpush.io/reddit/search/submission/?size=3
+```
+
+- _Note (1): `size=` est un des nombreux paramètres disponible dans la documentation_
+
+- _Note (2): `?` est utilisé avant le premier paramètre_
+
+Maintenant essayons de collecter les 100 postes les plus récents qui ont utilisé le terme data avec `?q=data`:
+
+```txt
+https://api.pullpush.io/reddit/search/submission/?q=data
+```
+
+### Collecte combinée
+
+Pour collecter les 3 derniers postes ayant utilisé le terme "data" il suffit de combiner les paramètres précédents en commençant par un `?` et en les séparant par un `&`. Il y a deux manières de le faire: `?q=data&size=3` ou `?size=3&q=data`:
+
+```txt
+https://api.pullpush.io/reddit/search/submission/?q=data&size=3
+
+ou
+
+https://api.pullpush.io/reddit/search/submission/?size=3&q=data
+```
 
 **Exercice**
 
-```{r}
+En vous basant sur [la documentation](https://pullpush.io/), essayez de créer vos propre requêtes.
 
+**Attention, la limite est de >1000 requêtes par heure mais on peut vite les atteindre. Si ça arrive vos requêtes seront ralenties**
+
+Voici le tableau des paramètres en français:
+
+
+| Paramètre        | Explication                                                                                                    |
+| ---------------- | -------------------------------------------------------------------------------------------------------------- |
+| **ids**          | Permet de récupérer des soumissions précises en indiquant leurs identifiants base‑36 séparés par des virgules. |
+| **q**            | Terme de recherche libre ; interroge tous les champs possibles (titre, texte, etc.).                           |
+| **title**        | Recherche uniquement dans le champ du titre de la soumission.                                                  |
+| **selftext**     | Recherche uniquement dans le corps texte (self‑text) de la soumission.                                         |
+| **size**         | Nombre maximal de résultats à renvoyer (par défaut 100, limité à ≤ 100).                                       |
+| **sort**         | Ordre de tri des résultats : « asc » (croissant) ou « desc » (décroissant).                                    |
+| **sort_type**    | Attribut utilisé pour le tri : « created_utc », « score », « num_comments », etc.                              |
+| **author**       | Filtre les résultats pour ne garder que ceux publiés par l’auteur indiqué.                                     |
+| **subreddit**    | Restreint la recherche à un subreddit précis.                                                                  |
+| **after**        | Retourne les soumissions postérieures à la date/heure donnée (valeur epoch).                                   |
+| **before**       | Retourne les soumissions antérieures à la date/heure donnée (valeur epoch).                                    |
+| **score**        | Filtre selon le score ; accepte des comparaisons comme `>=100` ou `<25`.                                       |
+| **num_comments** | Filtre selon le nombre de commentaires ; accepte des comparaisons comme `>100`.                                |
+| **over_18**      | Inclut ou exclut le contenu NSFW ; valeurs possibles : `"true"` ou `"false"`.                                  |
+| **is_video**     | Inclut ou exclut les soumissions contenant une vidéo ; valeurs : `"true"` ou `"false"`.                        |
+| **locked**       | Retourne uniquement les fils verrouillés ou déverrouillés ; valeurs : `"true"` ou `"false"`.                   |
+| **stickied**     | Retourne uniquement les soumissions épinglées ou non ; valeurs : `"true"` ou `"false"`.                        |
+| **spoiler**      | Inclut ou exclut les soumissions marquées comme spoilers ; valeurs : `"true"` ou `"false"`.                    |
+| **contest_mode** | Inclut ou exclut les soumissions en mode concours ; valeurs : `"true"` ou `"false"`.                           |
+
+
+## Collecte avec R (httr2)
+
+### Base de httr2
+
+Pour gagner du temps voici quelques fonctions qui vont nous simplifier la vie:
+
+```{r}
+# Converti automatiquement les dates de text à UTC
+date_conv <- function(date){
+  if(is.character(date) | is.Date(date)){
+    as_datetime(date) %>% as.numeric()
+  } else if(is.numeric(date)){
+    as_datetime(date, tz="UTC")
+  }
+}
+
+# Collecter les données
+collect_simple <- function(req, time=30){
+  req %>% 
+    req_timeout(time) %>% # Temps d'attente maximum
+    req_perform() %>% # Faire la requête
+    resp_body_json() # Récupérer les données au format JSON
+}
+
+# Convertir le json en tableau de données
+to_dataframe <- function(data){
+  map(
+    data,
+    ~.x[c(
+      "author",                # auteur.trice du poste
+      "author_flair_text",     # label de l'auteur.trice
+      "created_utc",               # date de publication
+      "permalink",             # lien du poste
+      "title",                 # titre du poste
+      "selftext",              # contenu du poste
+      "ups",                   # resultat des up/down vote
+      "upvote_ratio",          # nombre de up vote divisé par le nombre de down vote
+      "num_comments",          # nombre de commentaires
+      "num_crossposts",        # nombre de subreddits ou le post apparaît
+      "subreddit",             # subreddit où le poste a été publié
+      "subreddit_subscribers"  # nombre d'abonné.e.s au subreddit
+      )] 
+  ) %>% 
+    discard(
+        ~is.na(.x$author) %>% any() | is.na(.x$author) %>% any() | !is.list(.x)
+      ) %>%
+      map(
+        \(x){
+          x$created_utc <- as.numeric(x$created_utc)
+          return(x)
+          }
+      ) %>%
+    bind_rows()
+    mutate(
+      created_utc = as.numeric(created_utc),
+      datetime = date_conv(created_utc) # convertir en date/heure
+    )
+}
 ```
 
-Maintenant changeons le mot clé
+Maintenant collectons les données avec une requête simple:
 
 ```{r}
+# Faire la requête
+res <- 
+  request("https://api.pullpush.io/reddit/search/submission/?q=data&size=1") %>% # requête
+  collect_simple()
+```
 
+Explorer les données
+
+```{r}
+View(res$data)
+```
+
+Transformer les données en tableau de données (dataframe)
+
+```{r}
+resultat_reddit <- to_dataframe(res$data)
+
+resultat_reddit
+```
+
+### Paramètrage
+
+Ce n'est pas bien pratique de devoir changer manuellement les paramètres sur l'url. httr2 nous permet une manipulation simplifiée avec la fonction `req_url_query()`. Il suffit d'indiquer les paramètres dedans et la fonction se charge de les ajouter à l'url: `req_url_query()`
+
+```{r}
+# Requête
+res2 <- 
+  request("https://api.pullpush.io/reddit/search/submission/") %>% # requête
+  req_url_query(q="data", size=3) %>% # Paramètres
+  collect_simple()
+
+# Conversion en tableau de données (dataframe)
+resultat_reddit2 <- to_dataframe(res2$data)
+
+# Dataframe
+resultat_reddit2
+```
+
+### Requêtes multiples
+
+La fonction suivante permet de faire des requêtes multiples.
+
+```{r}
+# Requêtes multiples en fonction du nombre d'itération ou de la période
+collect_multiple <- function(req, time=30, from = today(), to = today(), max=Inf, interval=3){
+  
+  if(is.character(to)){
+    to <- date_conv(to)
+  }
+  
+  if(is.character(from)){
+    from <- date_conv(from)
+  }
+  
+  resultat <- list()
+  count <- 0
+  
+  repeat{
+    if(count==0){
+      date <- to
+    } else {
+      last_element <- resultat[[length(resultat)]]
+      date <- last_element$created_utc
+    }
+    
+    res <- 
+      req %>% 
+      req_url_query(
+        sort = "desc",
+        sort_type = "created_utc",
+        before = date
+      ) %>% 
+      req_timeout(time) %>% # Temps d'attente maximum
+      req_perform() %>% # Faire la requête
+      resp_body_json() # Convertie la réponse en JSON
+    
+    if(length(res$data)==0){
+      break
+    }
+    
+    resultat <- append(resultat, res$data)
+    
+    count <- count + 1
+    
+    if(count==max | date<=from){
+      break
+    }
+    cat("Tour ", count)
+    Sys.sleep(interval)
+  }
+  
+  return(
+    list(data=resultat)
+  )
+}
+```
+
+Collecter des données sur une longue période par interval de date:
+
+```{r}
+# Collecte
+r3 <- 
+  request("https://api.pullpush.io/reddit/search/submission/") %>% # requête
+  req_url_query(q="bag", size=100, subreddit="student") %>% # Paramètres
+  collect_multiple(from="2025-10-01", to="2025-10-31")
+
+# Conversion en dataframe
+resultat_reddit3 <- to_dataframe(r3$data)
+
+# Dataframe
+resultat_reddit3
+```
+
+Ou par nombre d'itération:
+
+```{r}
+# Collecte
+r4 <- 
+  request("https://api.pullpush.io/reddit/search/submission/") %>% # requête
+  req_url_query(q="bag", size=100, subreddit="student") %>% # Paramètres
+  collect_multiple(max=3)
+
+# Conversion en dataframe
+resultat_reddit4 <- to_dataframe(r4$data)
+
+# Dataframe
+resultat_reddit4
 ```
 
 **Exercice**
 
-```{r}
+Explorer des idées de collect de données.
 
-```
+Voici une liste de subreddit pour vous aider:
 
-Ce n'est pas bien pratique de devoir changer manuellement 
-
-```{r}
-
-```
-
-**Exercice**
+  - https://social-rise.com/blog/list-of-subreddits

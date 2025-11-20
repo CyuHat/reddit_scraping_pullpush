@@ -1,0 +1,115 @@
+---
+title: "Introduction à R"
+author: "Vestin Hategekimana"
+format: html
+---
+
+## Bases dans R
+
+### Notes
+
+*Nous partons du principe que les bases statistiques dans R sont acquises, c'est pour ça que nous allons nous concentrer sur la partie programmation de R*
+
+**Racourcis**: - Pour lancer une ligne `Ctrl+Enter` ou `Cmd+Enter` - Pour lancer la boîte de code `Ctrl+Maj+Enter` ou `Cmd+Maj+Enter`
+
+### Les types
+
+Il existe différents types de données dans R que nous pouvons tester avec la fonction `typeof()`:
+
+**Nombre décimaux**
+
+```{r}
+2.5
+2
+typeof(2.5)
+typeof(2)
+```
+
+**Entiers**
+
+```{r}
+1L
+typeof(1L)
+```
+
+**Chaînes de caractères**
+
+```{r}
+"texte"
+typeof("R")
+```
+
+**Les booléens (juste/faux)**
+
+```{r}
+TRUE
+FALSE
+T
+F
+```
+
+Les booléens sont aussi créer lorsque nous faisons des tests logiques:
+
+```{r}
+# Plus grand que...
+3 > 2
+# Plus petit que...
+1 < 10
+# Plus grand ou égal à...
+13 >= 13
+# Plus petit ou égal à...
+12 <= 7
+# Égal à...
+20 == 4
+# Pas égal à...
+3 != 10
+# Compris dans...
+4 %in% c(1, 4, 8)
+```
+
+### Les classes
+
+Il existe également différentes classes d'objet que nous pouvons contrôler avec la fonction `class()`
+
+**Vecteur**
+
+Les vecteurs sont l'unité de base dans R, donc ce n'est pas indiqué dans R quand un objet est un vecteur.
+
+```{r}
+class(1)
+class("Reddit")
+```
+
+La fonction de concaténation permet de joindre plusieurs élément dans un vecteur.
+
+```{r}
+c(1, 5, 6)
+c("vide", "non-vide")
+class(c(1, 5, 6))
+class(c("vide", "non-vide"))
+```
+
+Mais les vecteurs ne peuvent contenir des éléments que d'un même type:
+
+```{r}
+#| echo: false
+# Ne fonctionne pas
+c("R", 1, TRUE)
+```
+
+Pour les vecteurs numériques, il existe un raccourcis pour les créer si les nombres se suivent:
+
+```{r}
+# De 1 à 10
+1:10
+
+# De 20 à 15
+20:15
+```
+
+Les vecteurs de booléens sont pratiques pour filtrer les données:
+
+```{r}
+# Plus grand que 5?
+1:10 > 5
+```

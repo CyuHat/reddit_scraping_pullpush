@@ -1,0 +1,394 @@
+---
+title: "Collecte de données sur Reddit"
+author: "Vestin Hategekimana"
+execute:
+  echo: true
+knitr:
+  opts_chunk: 
+    collapse: true
+format: 
+  revealjs:
+    theme: default
+    transition: slide
+    background-transition: fade
+    preview-links: true
+    toc: true
+    toc-depth: 1
+    highlight-style: dracula
+---
+
+# Pourquoi collecter des données en ligne?
+
+## Big data
+
+::: incremental
+
+**Raison 1: Nous sommes dans l'ère du big data:**
+
+- Une grande quantité de données en ligne
+
+- Une grande utilisation des plateforme numériques (traces)
+
+- Des outils de suivit plus précis
+
+:::
+
+![](images/big-data.jpg){.absolute width=500 bottom=0 right=0}
+
+## Méthodes computationnelles
+
+::: incremental
+
+**Raison 2: Les méthodes computationelles sont plus accessibles:**
+
+- Amélioration de la capacité des ordinateurs
+
+- Outils techniques open sources
+
+  - Languages de programmation (R, Python, etc.)
+  
+  - Autres outils ([voyant tools](https://voyant-tools.org/), [gephi](https://gephi.org/), etc.)
+  
+  - IA Générative
+
+:::
+
+![](images/big-data-text.png){.absolute width=500 bottom=0 right=0}
+
+## Qu'est-ce qu'on peut faire avec des données textuelles? {auto-animate=true}
+
+## Qu'est-ce qu'on peut faire avec des données textuelles? {auto-animate=true}
+
+### De la textométrie (text mining)
+
+## Exemples 1: Fréquence des termes
+
+![](images/stocktfidf-1.png)
+
+## Exemples 2: Fréquence des termes dans le temps
+
+![](images/yearterm-1.png)
+
+## Exemple 3: Co-occurence (1)
+
+![](images/bigramggraphausten2-1.png)
+
+## Exemple 4: Co-occurence (2)
+
+![](images/wideplot-1.png)
+
+## Exemple 5: Analyse de sentiments
+
+![](images/sentimentplot.png)
+
+## Exemple 6: Topic modeling 
+
+![](images/topic-modeling.png)
+
+## Exemple 7: IA Générative (1)
+
+![](images/6-llms-use-cases.png)
+
+## Exemple 7: IA Générative (2) - Labélisation/Extraction
+
+![](images/full_process.png)
+
+# Présentation des méthodes de collecte automatisées en ligne
+
+##  {auto-animate="true"}
+
+### Collecte de données en ligne
+
+::: incremental
+-   **Trois catégories:**
+
+    -   **API**: Services de communication entre applications
+
+    -   **Web Scraping**: Utilisation de bots pour la collecte de données
+
+    -   **Web Crawling**: Utilisation de bots pour le référencement de liens
+:::
+
+##  {auto-animate="true"}
+
+### Collecte de données en ligne
+
+-   **Deux catégories:**
+
+    -   **API**: Services de communication entre applications
+
+    -   **Web Scraping**: Utilisation de bots pour la collecte de données
+
+##  {auto-animate="true"}
+
+### Collecte de données en ligne
+
+-   **Deux catégories:**
+
+    -   **API**: Services de communication entre applications
+
+        -   API officielle
+
+        -   API non-officielle
+
+    -   **Web Scraping**: Utilisation de bots pour la collecte de données
+
+##  {auto-animate="true"}
+
+### Collecte de données en ligne
+
+-   **Deux catégories:**
+
+    -   **API**: Services de communication entre applications
+
+        -   API officielle
+
+        -   API non-officielle
+
+    -   **Web Scraping**: Utilisation de bots pour la collecte de données
+
+        -   Requête HTTP simple
+
+        -   Automation d'un navigateur web
+
+##  {auto-animate="true"}
+
+### Collecte de données en ligne
+
+-   **Deux catégories:**
+
+    -   **API**: Services de communication entre applications
+
+        -   API officielle
+
+        -   [API non-officielle]{style="color: blue;"}
+
+    -   **Web Scraping**: Utilisation de bots pour la collecte de données
+
+        -   Requête HTTP simple
+
+        -   Automation d'un navigateur web
+
+# Les RESTful APIs
+
+##  {auto-animate="true"}
+
+#### Qu'est-ce qu'une API?
+
+[**A**pplication **P**rogramming **I**nterface]{style="color: blue;"} ou "interface de programmation d'application"
+
+> Une [**API** est une interface]{style="color: blue;"} par laquelle un [programme]{style="color: blue;"} ou un [site web]{style="color: blue;"} communique avec un autre. Elles sont utilisées pour partager [des données et des services]{style="color: blue;"}. Et il y a des formats et types différents.
+
+*Source: Nasty Newt, Grepper*
+
+##  {auto-animate="true"}
+
+#### Qu'est-ce qu'une API?
+
+![](images/ecrou.png){.absolute width=150 left=300}
+
+::: incremental
+
+**Programme:**
+
+- Lire un fichier
+
+- Envoyer un message
+
+- Retourner des données
+
+:::
+
+##  {auto-animate="true"}
+
+#### Qu'est-ce qu'une API?
+
+![](images/ecrou.png){.absolute width=150 left=600}
+
+![](images/dame.png){.absolute}
+
+##  {auto-animate="true"}
+
+#### Qu'est-ce qu'une API?
+
+![](images/ecrou.png){.absolute width=150 left=600}
+
+![](images/dame.png){.absolute}
+
+![](images/python_logo.png){.absolute width=75 left=120}
+
+![](images/R_logo.png){.absolute width=80 left=720}
+
+##  {auto-animate="true"}
+
+#### Qu'est-ce qu'une API?
+
+![](images/ecrou.png){.absolute width=150 left=600}
+
+![](images/dame.png){.absolute}
+
+![](images/python_logo.png){.absolute width=75 left=120}
+
+![](images/R_logo.png){.absolute width=80 left=720}
+
+![](images/Julia.png){.absolute width=110 left=120 top=150}
+
+![](images/ecrou.png){.absolute width=75 left=120 top=250}
+
+##  {auto-animate="true"}
+
+#### Qu'est-ce qu'une API?
+
+![](images/ecrou.png){.absolute width=150 left=600}
+
+![](images/dame.png){.absolute}
+
+![](images/python_logo.png){.absolute width=75 left=120}
+
+![](images/R_logo.png){.absolute width=80 left=720}
+
+![](images/Julia.png){.absolute width=110 left=120 top=150}
+
+![](images/ecrou.png){.absolute width=75 left=120 top=250}
+
+![](images/boite.png){.absolute left=420}
+
+![](images/fleche.png){.absolute left=250 top=150}
+
+
+##  {auto-animate="true"}
+
+#### Qu'est-ce qu'une API RESTful?
+
+> Une [**API RESTful**]{style="color: blue;"} est [l'une des nombreuses façons]{style="color: blue;"} dont les programmes, les serveurs et les sites web peuvent partager [des données et des services]{style="color: blue;"}. REST (Representational State Transfer) décrit les règles générales de représentation des données et des services par le biais de l'API afin que d'autres programmes puissent demander et recevoir correctement les données et les services qu'une API met à disposition.
+
+*Source: Nasty Newt, Grepper*
+
+##  {auto-animate="true"}
+
+#### Qu'est-ce qu'une API?
+
+![](images/rest-api.png){.absolute}
+
+##  {auto-animate="true"}
+
+#### Qu'est-ce qu'une API?
+
+![](images/rest-api.png){.absolute}
+
+![](images/Reddit-Logo.jpg){.absolute width=250 left=900 top=250}
+
+![](images/donnees.png){.absolute width=100 left=730 top=400}
+
+##  {auto-animate="true"}
+
+#### Qu'est-ce qu'une API?
+
+![](images/rest-api.png){.absolute}
+
+![](images/Reddit-Logo.jpg){.absolute width=250 left=900 top=250}
+
+![](images/donnees.png){.absolute width=100 left=90 top=400}
+
+------------------------------------------------------------------------
+
+### Les APIs
+
+::: incremental
+-   **APIs officielles (par une organisation)**
+
+    -   **Requêtes simples:** Le travail se fait sur une autre machine
+
+    -   **Règles strictes:** Peut engendrer des limites d'accès (financier, quantité, etc.)
+
+-   **APIs non-officielles (des particuliers/amateurs)**
+
+    -   **Requêtes simples:** Le travail se fait sur notre machine
+
+    -   **Interface entre l'utilisateur et le site:** Liberté, mais pas forcément autorisé
+:::
+
+------------------------------------------------------------------------
+
+### Exemple d'APIs
+
+**Officielles: Libre et gratuit**
+
+-   [openAFRICA](https://africaopendata.org/), [OpenSanctions](https://www.opensanctions.org/api/), [French Address Search](https://geo.api.gouv.fr/adresse), etc.
+
+**Officielles: Authentification et gratuit**
+
+-   [Black History Facts](https://www.blackhistoryapi.io/docs), [GENESIS](https://www.destatis.de/EN/Service/OpenData/api-webservice.html), [Kaggle](https://www.kaggle.com/docs/api), etc.
+
+**Officielles: Authentification et payant (ou restriction)**
+
+-   [Twitter API](https://developer.twitter.com/en/docs/twitter-api), [meteoblue Dataset API](https://content.meteoblue.com/en/business-solutions/weather-apis/dataset-api), [OpenAI API](https://platform.openai.com/docs/guides/text-generation), etc.
+
+**Non-officielles:**
+
+-   [Twint](https://github.com/twintproject/twint), [gtrendsR](https://dgarcia-eu.github.io/SocialDataScience/1_Introduction/017_gtrendsR/gtrendsR.html), [BFS](https://felixluginbuhl.com/BFS/), etc
+
+# Reddit
+
+## Qu'est-ce que c'est?
+
+**Qu'est-ce que c'est?**
+
+- Réseau social
+
+- Fondé en 2005
+
+- Basé en communautés
+
+**Statistiques**
+
+- 97.2 million utilisation/jour
+
+- +100'000 subreddits actifs
+
+![](images/Reddit-Logo.jpg){.absolute right=0 top=0 height=150}
+
+![](images/subreddit.png){.absolute right=0 top=200 height=400}
+
+## Subreddits
+
+**Subreddit = communauté**
+
+![](images/askswitzerland.png)
+
+## Conversation
+
+-   **Submission**: c'est le premier post qui commence un conversation. Celui auquel tout le monde répond avec des **commentaires**
+
+-   **Comments**: ce sont les commentaires à une **submission** qui lui répondent principalement. Mais les commentaires répondent également à d'autres commentaires.
+
+## Conversation {auto-animate="true"}
+
+![](images/reddit-conv.jpg)
+
+# Pullpush
+
+## API non-officielle de reddit
+
+- Données collectées depuis 2012
+
+- Pour la recherche
+
+- Données physiques en Torrent disponibles (blocks)
+  
+  - (>2To données compréssées)
+  
+## Ressources
+
+**API officielle de Reddit**
+
+- https://developers.reddit.com/docs/capabilities/server/reddit-api
+
+**API pullpush (aujourd'hui)**
+
+- https://pullpush.io/
+
+**Données Torrent**
+
+- https://academictorrents.com/userdetails.php?id=9863
+
