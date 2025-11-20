@@ -3,6 +3,8 @@ title: "Introduction au web scraping sur Reddit avec R"
 format: typst
 ---
 
+url: https://github.com/CyuHat/reddit_scraping_pullpush/tree/master/.github/workflows
+
 # Avant de commencer
 
 Quelques mots sur la fonction pipe :
